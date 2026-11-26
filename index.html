@@ -138,7 +138,7 @@ nav.main a{padding:8px 12px}
 .note{color:var(--muted);font-size:.95rem}
 
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
-.steps li{position:relative;background:var(--tint);border-radius:24px;padding:72px 24px 26px;counter-increment:s;color:var(--muted)}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:72px 24px 26px;counter-increment:s;color:var(--muted)}
 .steps li::before{content:counter(s);position:absolute;top:24px;left:24px;width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:800 1.05rem var(--head)}
 .steps strong{display:block;font:700 1.1rem var(--head);color:var(--text);margin-bottom:4px}
 
@@ -256,8 +256,8 @@ footer .copy{border-color:rgba(255,255,255,.14)}
     <nav class="main" id="nav" aria-label="Main">
       <ul>
         <li><a href="#services">Services</a></li>
-        <li><a href="#book">Book Drop-Off</a></li>
         <li><a href="#calculator">Cost Calculator</a></li>
+        <li><a href="#book">Book Drop-Off</a></li>
         <li><a href="#webdesign">Web Design</a></li>
         <li><a href="#dropoff">Drop-Off Info</a></li>
       </ul>
@@ -308,7 +308,23 @@ footer .copy{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<section id="book" style="background:var(--tint)">
+<section id="calculator" style="background:var(--tint)">
+  <div class="wrap">
+    <h2 class="rv">Cost calculator</h2>
+    <p class="lead rv">Tick what you need and see the labour estimate straight away.</p>
+    <div class="calc">
+      <fieldset class="box" style="border:1px solid var(--border)"><legend class="sr">Choose services</legend><div id="calcList"></div></fieldset>
+      <div class="box">
+        <p class="note" style="margin:0">Total estimated labour. Parts (if needed) are quoted and ordered separately.</p>
+        <div class="total" id="calcTotal" aria-live="polite">R0</div>
+        <p class="note" id="calcHint"></p>
+        <button class="btn btn-cta" type="button" id="useCalc" style="width:100%">Use in booking form</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
   <div class="wrap">
     <h2 class="rv">Book a drop-off</h2>
     <p class="lead rv">PC and laptop repairs only. Tell me what's wrong and when suits you, and I'll confirm by WhatsApp or phone. Need a website instead? <a href="#webbook">Use the website enquiry form</a>.</p>
@@ -330,23 +346,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<section id="calculator">
-  <div class="wrap">
-    <h2 class="rv">Cost calculator</h2>
-    <p class="lead rv">Tick what you need and see the labour estimate straight away.</p>
-    <div class="calc">
-      <fieldset class="box" style="border:1px solid var(--border)"><legend class="sr">Choose services</legend><div id="calcList"></div></fieldset>
-      <div class="box">
-        <p class="note" style="margin:0">Total estimated labour. Parts (if needed) are quoted and ordered separately.</p>
-        <div class="total" id="calcTotal" aria-live="polite">R0</div>
-        <p class="note" id="calcHint"></p>
-        <button class="btn btn-cta" type="button" id="useCalc" style="width:100%">Use in booking form</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="how">
+<section id="how" style="background:var(--tint)">
   <div class="wrap">
     <h2 class="rv">How it works</h2>
     <ol class="steps">
@@ -465,7 +465,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
       <div>
         <h3>Quick links</h3>
         <ul>
-          <li><a href="#services">Services</a></li><li><a href="#book">Book Drop-Off</a></li><li><a href="#calculator">Cost Calculator</a></li>
+          <li><a href="#services">Services</a></li><li><a href="#calculator">Cost Calculator</a></li><li><a href="#book">Book Drop-Off</a></li>
           <li><a href="#webdesign">Web Design</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
