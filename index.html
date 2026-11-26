@@ -47,6 +47,10 @@
       "email": "stefantechtips2@gmail.com",
       "priceRange": "R150-R500",
       "openingHours": "Mo-Sa 10:00-19:00",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61596190922549",
+        "https://www.instagram.com/stefantechtips/"
+      ],
       "areaServed": { "@type": "City", "name": "Hermanus" },
       "address": {
         "@type": "PostalAddress",
@@ -492,6 +496,8 @@ footer .copy{border-color:rgba(255,255,255,.14)}
           <li><a href="tel:0840229779" data-tel><span data-phone-text>084 022 9779</span></a></li>
           <li><a href="mailto:stefantechtips2@gmail.com" data-mail>stefantechtips2@gmail.com</a></li>
           <li><a href="https://wa.me/27840229779" data-wa>WhatsApp</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61596190922549" target="_blank" rel="noopener noreferrer" data-fb>Facebook</a></li>
+          <li><a href="https://www.instagram.com/stefantechtips/" target="_blank" rel="noopener noreferrer" data-ig>Instagram</a></li>
         </ul>
       </div>
       <div>
@@ -520,6 +526,8 @@ const CONFIG = {
   phoneDisplay: '084 022 9779',
   phoneTel: '0840229779',
   whatsapp: '27840229779',
+  facebook: 'https://www.facebook.com/profile.php?id=61596190922549',
+  instagram: 'https://www.instagram.com/stefantechtips/',
   email: 'stefantechtips2@gmail.com',
   hoursText: 'Monday to Saturday, 10:00 to 19:00, by appointment only',
   openHour: 10, closeHour: 17,
@@ -567,6 +575,8 @@ $$('[data-rate-span]').forEach(e => e.textContent = R(allMin) + ' to ' + R(allMa
 $$('[data-phone-text]').forEach(e => e.textContent = CONFIG.phoneDisplay);
 $$('[data-tel]').forEach(e => e.href = 'tel:' + CONFIG.phoneTel);
 $$('[data-wa]').forEach(e => e.href = 'https://wa.me/' + CONFIG.whatsapp);
+$$('[data-fb]').forEach(e => e.href = CONFIG.facebook);
+$$('[data-ig]').forEach(e => e.href = CONFIG.instagram);
 $$('[data-mail]').forEach(e => { e.href = 'mailto:' + CONFIG.email; e.textContent = CONFIG.email; });
 $$('[data-hours]').forEach(e => e.textContent = CONFIG.hoursText);
 $$('[data-web-price]').forEach(e => e.textContent = svc('web').priceText);
