@@ -90,6 +90,15 @@ nav.main a:hover{background:var(--tint);color:var(--text)}
 .actions{display:flex;gap:8px}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--border);border-radius:99px;width:46px;height:46px;color:var(--text);cursor:pointer}
 
+/* Keep header items on a single line */
+.brand span,
+nav.main a,
+.actions .btn,
+.btn{white-space:nowrap}
+.bar{flex-wrap:nowrap}
+.actions{flex:none}
+nav.main a{padding:8px 12px}
+
 .hero{padding:80px 0 96px;background:radial-gradient(700px 360px at 90% 0,var(--chip),transparent 70%)}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
 .label{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:6px 16px;font-weight:600;font-size:.88rem;margin-bottom:22px}
@@ -202,12 +211,18 @@ footer .copy{border-color:rgba(255,255,255,.14)}
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .js .rv.in{opacity:1;transform:none}
 
-@media (max-width:860px){
-  .burger{display:grid;place-items:center}
-  .actions{display:none}
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 5%}
+/* Header collapses earlier so nothing wraps */
+@media (max-width:1200px){
+  .burger{display:grid;place-items:center;order:3;margin-left:0}
+  .actions{order:2;margin-left:auto}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 5%;margin-left:0}
   nav.main.open{display:block}
   nav.main ul{flex-direction:column}
+}
+
+@media (max-width:860px){
+  .burger{margin-left:auto}
+  .actions{display:none}
   .hero-grid,.calc,.two,.fgrid,form{grid-template-columns:1fr}
   .card.feat{grid-template-columns:1fr}
   section{padding:64px 0}
@@ -628,4 +643,4 @@ if ('IntersectionObserver' in window) {
 } else rv.forEach(el => el.classList.add('in'));
 </script>
 </body>
-</html>   
+</html>
