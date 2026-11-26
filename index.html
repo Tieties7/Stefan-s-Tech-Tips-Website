@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://stefantechtips.co.za/logo.png">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://en.wikipedia.org/wiki/Computer_repair_technician","name":"Stefan's Tech Tips","description":"Drop-off PC and laptop repair workshop in Hermanus, by appointment.","url":"https://stefantechtips.co.za","logo":"https://stefantechtips.co.za/logo.png","telephone":"+27840229779","email":"stefantechtips2@gmail.com","priceRange":"R150-R500","openingHours":"Mo-Sa 10:00-17:00","areaServed":{"@type":"City","name":"Hermanus"},"address":{"@type":"PostalAddress","addressLocality":"Hermanus","addressRegion":"Western Cape","addressCountry":"ZA"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://en.wikipedia.org/wiki/Computer_repair_technician","name":"Stefan's Tech Tips","description":"Drop-off PC and laptop repair workshop in Hermanus, by appointment.","url":"https://stefantechtips.co.za","logo":"https://stefantechtips.co.za/logo.png","telephone":"+27840229779","email":"stefantechtips2@gmail.com","priceRange":"R150-R500","openingHours":"Mo-Sa 08:00-17:00","areaServed":{"@type":"City","name":"Hermanus"},"address":{"@type":"PostalAddress","addressLocality":"Hermanus","addressRegion":"Western Cape","addressCountry":"ZA"}}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,7 +356,29 @@ footer .copy{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<section id="webbook">
+<section id="book">
+  <div class="wrap">
+    <h2 class="rv">Book a drop-off</h2>
+    <p class="lead rv">PC and laptop repairs only. Tell me what's wrong and when suits you, and I'll confirm by WhatsApp or phone. Need a website instead? <a href="#webbook">Use the website enquiry form</a>.</p>
+    <form id="bookForm" action="https://api.web3forms.com/submit" method="POST" novalidate class="box">
+      <div class="f"><label for="name">Full name *</label><input type="text" id="name" name="name" autocomplete="name"><div class="err" id="err-name"></div></div>
+      <div class="f"><label for="phone">Phone / WhatsApp *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"><div class="err" id="err-phone"></div></div>
+      <div class="f"><label for="day">Preferred day *</label><select id="day" name="day"></select><div class="err" id="err-day"></div></div>
+      <div class="f"><label for="time">Preferred time *</label><select id="time" name="time"></select><div class="err" id="err-time"></div></div>
+      <fieldset class="full" id="svcSet"><legend>Service * (choose one or more)</legend><div class="chks" id="svcChecks"></div><div class="err" id="err-service"></div></fieldset>
+      <div class="f full"><label for="details">Device and issue details</label><textarea id="details" name="details" placeholder="e.g. HP laptop, slow to start, fan is loud"></textarea></div>
+      <!-- Honeypot: hidden from people, bots tend to fill it -->
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="row full">
+        <button class="btn btn-cta" type="submit" id="submitBtn">Send booking request</button>
+        <button class="btn btn-wa" type="button" id="waBtn">Send via WhatsApp instead</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section id="webbook" style="background:var(--tint)">
   <div class="wrap">
     <h2 class="rv">Website enquiry</h2>
     <p class="lead rv">Separate from PC repair bookings. Tell me about your business and what you need, and I'll send you a quote before any work starts.</p>
@@ -381,28 +403,6 @@ footer .copy{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<section id="book" style="background:var(--tint)">
-  <div class="wrap">
-    <h2 class="rv">Book a drop-off</h2>
-    <p class="lead rv">PC and laptop repairs only. Tell me what's wrong and when suits you, and I'll confirm by WhatsApp or phone. Need a website instead? <a href="#webbook">Use the website enquiry form</a>.</p>
-    <form id="bookForm" action="https://api.web3forms.com/submit" method="POST" novalidate class="box">
-      <div class="f"><label for="name">Full name *</label><input type="text" id="name" name="name" autocomplete="name"><div class="err" id="err-name"></div></div>
-      <div class="f"><label for="phone">Phone / WhatsApp *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"><div class="err" id="err-phone"></div></div>
-      <div class="f"><label for="day">Preferred day *</label><select id="day" name="day"></select><div class="err" id="err-day"></div></div>
-      <div class="f"><label for="time">Preferred time *</label><select id="time" name="time"></select><div class="err" id="err-time"></div></div>
-      <fieldset class="full" id="svcSet"><legend>Service * (choose one or more)</legend><div class="chks" id="svcChecks"></div><div class="err" id="err-service"></div></fieldset>
-      <div class="f full"><label for="details">Device and issue details</label><textarea id="details" name="details" placeholder="e.g. HP laptop, slow to start, fan is loud"></textarea></div>
-      <!-- Honeypot: hidden from people, bots tend to fill it -->
-      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="row full">
-        <button class="btn btn-cta" type="submit" id="submitBtn">Send booking request</button>
-        <button class="btn btn-wa" type="button" id="waBtn">Send via WhatsApp instead</button>
-      </div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-</section>
-
 <section id="dropoff">
   <div class="wrap">
     <h2 class="rv">Drop-off location and hours</h2>
@@ -411,7 +411,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
       <div class="box rv">
         <h3>Where and when</h3>
         <p><strong>Location:</strong> Hermanus, Western Cape. The exact address is shared once your appointment is confirmed.</p>
-        <p><strong>Hours:</strong> <span data-hours>Monday to Saturday, 10:00 to 17:00, by appointment only</span></p>
+        <p><strong>Hours:</strong> <span data-hours>Monday to Saturday, 08:00 to 17:00, by appointment only</span></p>
       </div>
       <div class="box rv">
         <h3>What to bring</h3>
@@ -419,7 +419,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
           <li>Laptops: bring the charger.</li>
           <li>Desktop towers: just the tower. Cables aren't needed unless there's a special adapter.</li>
         </ul>
-        <p style="margin-top:14px">Questions? <a href="tel:0840229779" data-tel><span data-phone-text>call 084 022 9779</span></a> or <a href="https://wa.me/27840229779" data-wa>WhatsApp me</a>.</p>
+        <p style="margin-top:14px">Questions? <a href="tel:0840229779" data-tel><span data-phone-text>084 022 9779</span></a> or <a href="https://wa.me/27840229779" data-wa>WhatsApp me</a>.</p>
       </div>
     </div>
   </div>
@@ -466,7 +466,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
         <h3>Quick links</h3>
         <ul>
           <li><a href="#services">Services</a></li><li><a href="#calculator">Cost Calculator</a></li>
-          <li><a href="#webdesign">Web Design</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#book">Book Drop-Off</a></li><li><a href="#faq">FAQ</a></li>
+          <li><a href="#webdesign">Web Design</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#book">Book Drop-Off</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
     </div>
