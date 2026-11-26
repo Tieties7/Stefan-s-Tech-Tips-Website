@@ -147,8 +147,8 @@ form.box{padding:36px}
 .f{display:flex;flex-direction:column;gap:8px}
 .f.full,fieldset.full{grid-column:1/-1}
 label,legend{font-weight:600;font-size:.95rem}
-input[type=text],input[type=tel],select,textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--field);color:var(--text);font:inherit}
-input[type=text]:focus,input[type=tel]:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--chip)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--field);color:var(--text);font:inherit}
+input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--chip)}
 textarea{min-height:120px;resize:vertical}
 [aria-invalid=true]{border-color:var(--danger)!important}
 .err{color:var(--danger);font-size:.9rem;min-height:1.2em;font-weight:500}
@@ -293,7 +293,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
       <ul>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Drop-off only</li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>No fix, no fee</li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.6-1.5-1.5 0-2.4.8-2.4 2 0 3 5 1.5 5 4.5 0 1.200-1 2-2.600 2-1.300 0-2.300-.6-2.800-1.600M12 6v2M12 16v2"/></svg>Clear ZAR rates (R150 to R500)</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.6-1.5-1.5 0-2.4.8-2.4 2 0 3 5 1.5 5 4.5 0 1.200-1 2-2.600 2-1.300 0-2.300-.6-2.800-1.600M12 6v2M12 16v2"/></svg>Clear ZAR rates (<span data-rate-span>R150 to R500</span>)</li>
       </ul>
       <a class="btn btn-wa" style="width:100%" href="https://wa.me/27840229779" data-wa>Schedule via WhatsApp</a>
     </aside>
@@ -356,10 +356,35 @@ footer .copy{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
+<section id="webbook">
+  <div class="wrap">
+    <h2 class="rv">Website enquiry</h2>
+    <p class="lead rv">Separate from PC repair bookings. Tell me about your business and what you need, and I'll send you a quote before any work starts.</p>
+    <form id="webForm" novalidate class="box">
+      <div class="f"><label for="wname">Your name *</label><input type="text" id="wname" name="wname" autocomplete="name"><div class="err" id="err-wname"></div></div>
+      <div class="f"><label for="wbiz">Business name *</label><input type="text" id="wbiz" name="wbiz" autocomplete="organization"><div class="err" id="err-wbiz"></div></div>
+      <div class="f"><label for="wphone">Phone / WhatsApp *</label><input type="tel" id="wphone" name="wphone" autocomplete="tel" inputmode="tel"><div class="err" id="err-wphone"></div></div>
+      <div class="f"><label for="wemail">Email (optional)</label><input type="email" id="wemail" name="wemail" autocomplete="email" inputmode="email"><div class="err" id="err-wemail"></div></div>
+      <div class="f"><label for="wtype">What kind of website? *</label><select id="wtype" name="wtype"></select><div class="err" id="err-wtype"></div></div>
+      <div class="f"><label for="wpages">Roughly how many pages?</label><select id="wpages" name="wpages"></select></div>
+      <div class="f"><label for="wexisting">Do you already have a website or domain?</label><select id="wexisting" name="wexisting"></select></div>
+      <div class="f"><label for="wcontact">Best way to reach you</label><select id="wcontact" name="wcontact"></select></div>
+      <fieldset class="full"><legend>Features you'd like (optional)</legend><div class="chks" id="wFeatures"></div></fieldset>
+      <div class="f full"><label for="wdetails">Tell me about your business and what you need</label><textarea id="wdetails" name="wdetails" placeholder="e.g. We run a guesthouse in Hermanus and need a simple site with photos, rates and a contact form"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="wsite">Leave this empty</label><input type="text" id="wsite" name="wsite" tabindex="-1" autocomplete="off"></div>
+      <div class="row full">
+        <button class="btn btn-cta" type="submit" id="wSubmitBtn">Send website enquiry</button>
+        <button class="btn btn-wa" type="button" id="wWaBtn">Send via WhatsApp instead</button>
+      </div>
+      <div class="status" id="wStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
 <section id="book" style="background:var(--tint)">
   <div class="wrap">
     <h2 class="rv">Book a drop-off</h2>
-    <p class="lead rv">Tell me what's wrong and when suits you. I'll confirm by WhatsApp or phone.</p>
+    <p class="lead rv">PC and laptop repairs only. Tell me what's wrong and when suits you, and I'll confirm by WhatsApp or phone. Need a website instead? <a href="#webbook">Use the website enquiry form</a>.</p>
     <form id="bookForm" action="https://api.web3forms.com/submit" method="POST" novalidate class="box">
       <div class="f"><label for="name">Full name *</label><input type="text" id="name" name="name" autocomplete="name"><div class="err" id="err-name"></div></div>
       <div class="f"><label for="phone">Phone / WhatsApp *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"><div class="err" id="err-phone"></div></div>
@@ -441,7 +466,7 @@ footer .copy{border-color:rgba(255,255,255,.14)}
         <h3>Quick links</h3>
         <ul>
           <li><a href="#services">Services</a></li><li><a href="#calculator">Cost Calculator</a></li>
-          <li><a href="#webdesign">Web Design</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#book">Book Drop-Off</a></li><li><a href="#faq">FAQ</a></li>
+          <li><a href="#webdesign">Web Design</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#book">Book Drop-Off</a></li><li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
     </div>
@@ -522,7 +547,7 @@ $('#serviceGrid').innerHTML = CONFIG.services.map(s => `
     ${icon(s.icon)}
     <div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div>
     <div><div class="price">${s.quote ? esc(s.priceText) : range(s.min, s.max)}</div>
-    <button type="button" class="btn ${s.featured ? 'btn-cta' : 'btn-ghost'} btn-sm" data-book="${s.id}" style="margin-top:10px">Book drop-off</button></div>
+    <button type="button" class="btn ${s.featured ? 'btn-cta' : 'btn-ghost'} btn-sm" data-book="${s.id}" style="margin-top:10px">${s.quote ? 'Request a quote' : 'Book drop-off'}</button></div>
   </article>`).join('');
 
 
@@ -541,7 +566,7 @@ $('#day').innerHTML = '<option value="">Select a day</option>' + CONFIG.days.map
 let times = '<option value="">Select a time</option>';
 for (let h = CONFIG.openHour; h < CONFIG.closeHour; h++) { const t = String(h).padStart(2, '0') + ':00'; times += `<option>${t}</option>`; }
 $('#time').innerHTML = times;
-$('#svcChecks').innerHTML = CONFIG.services.concat([{ id: 'custom', name: CONFIG.customService }]).map(s =>
+$('#svcChecks').innerHTML = CONFIG.services.filter(s => !s.quote).concat([{ id: 'custom', name: CONFIG.customService }]).map(s =>
   `<label class="chk"><input type="checkbox" name="service" value="${s.id}">${esc(s.name)}</label>`).join('');
 
 const setServices = ids => $$('#svcChecks input').forEach(i => i.checked = ids.includes(i.value));
@@ -549,13 +574,11 @@ function goBook() { $('#book').scrollIntoView(); setTimeout(() => $('#name').foc
 
 $('#serviceGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-book]'); if (!b) return;
+  if (b.dataset.book === 'web') { goWeb(); return; }
   setServices([b.dataset.book]); goBook();
 });
-$('[data-web]').addEventListener('click', () => {
-  setServices(['web']);
-  const d = $('#details'); if (!d.value.trim()) d.value = 'Web design enquiry. My business and what I need: ';
-  goBook();
-});
+function goWeb() { $('#webbook').scrollIntoView(); setTimeout(() => $('#wname').focus({ preventScroll: true }), 400); }
+$('[data-web]').addEventListener('click', goWeb);
 $('#useCalc').addEventListener('click', () => {
   const { picked, min, max } = calcTotals();
   if (!picked.length) { $('#calcHint').textContent = 'Tick at least one service first.'; return; }
@@ -626,6 +649,90 @@ $('#waBtn').addEventListener('click', () => {
     'Name: ' + $('#name').value.trim(), 'Phone: ' + $('#phone').value.trim(),
     'Day: ' + $('#day').value, 'Time: ' + $('#time').value,
     'Service: ' + chosenNames().join(', '), 'Details: ' + ($('#details').value.trim() || 'n/a')].join('\n');
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+/* ---------- Website enquiry form (separate from repairs) ---------- */
+const WEB_TYPES = ['Simple business website', 'Single-page landing site', 'Portfolio or gallery', 'Small online catalogue (no payments)', 'Not sure yet'];
+const WEB_PAGES = ['Not sure yet', '1 page', '2 to 5 pages', '6 or more pages'];
+const WEB_EXISTING = ['No, starting from scratch', 'Yes, I have a domain only', 'Yes, I want a redesign'];
+const WEB_CONTACT = ['WhatsApp', 'Phone call', 'Email'];
+const WEB_FEATURES = ['Enquiry / contact form', 'WhatsApp button', 'Photo gallery', 'Google Maps location', 'Booking or quote request form', 'Social media links', 'Logo or branding help', 'Search engine (SEO) setup'];
+const opts = (list, ph) => (ph ? '<option value="">' + ph + '</option>' : '') + list.map(o => `<option>${esc(o)}</option>`).join('');
+$('#wtype').innerHTML = opts(WEB_TYPES, 'Select a type');
+$('#wpages').innerHTML = opts(WEB_PAGES);
+$('#wexisting').innerHTML = opts(WEB_EXISTING);
+$('#wcontact').innerHTML = opts(WEB_CONTACT);
+$('#wFeatures').innerHTML = WEB_FEATURES.map(f => `<label class="chk"><input type="checkbox" name="wfeature" value="${esc(f)}">${esc(f)}</label>`).join('');
+
+function validateWeb() {
+  const e = {};
+  if ($('#wname').value.trim().length < 2) e.wname = 'Please enter your name.';
+  if ($('#wbiz').value.trim().length < 2) e.wbiz = 'Please enter your business name.';
+  const digits = $('#wphone').value.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 12) e.wphone = 'Please enter a valid phone or WhatsApp number.';
+  const mail = $('#wemail').value.trim();
+  if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) e.wemail = 'Please enter a valid email address.';
+  if (!$('#wtype').value) e.wtype = 'Please choose a website type.';
+  ['wname', 'wbiz', 'wphone', 'wemail', 'wtype'].forEach(k => {
+    $('#err-' + k).textContent = e[k] || '';
+    $('#' + k).setAttribute('aria-invalid', e[k] ? 'true' : 'false');
+  });
+  const first = Object.keys(e)[0];
+  if (first) $('#' + first).focus();
+  return !Object.keys(e).length;
+}
+const webFeatures = () => $$('#wFeatures input:checked').map(i => i.value);
+const wStatus = (type, msg) => { const s = $('#wStatus'); s.className = 'status ' + type; s.textContent = msg; };
+
+$('#webForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (!validateWeb()) return;
+  if ($('#wsite').value) { wStatus('ok', 'Thanks! Your enquiry has been sent.'); return; }
+  const btn = $('#wSubmitBtn'); btn.disabled = true; btn.textContent = 'Sending\u2026';
+  const customerName = $('#wname').value.trim();
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: 'New Website Enquiry: ' + $('#wbiz').value.trim(),
+    from_name: "Stefan's Tech Tips Website",
+    'Enquiry Type': 'WEBSITE DESIGN (not a repair booking)',
+    'Full Name': customerName,
+    'Business Name': $('#wbiz').value.trim(),
+    'Phone / WhatsApp': $('#wphone').value.trim(),
+    'Email': $('#wemail').value.trim() || 'None provided',
+    'Website Type': $('#wtype').value,
+    'Number of Pages': $('#wpages').value,
+    'Existing Website / Domain': $('#wexisting').value,
+    'Preferred Contact Method': $('#wcontact').value,
+    'Requested Features': webFeatures().join(', ') || 'None selected',
+    'Business & Project Details': $('#wdetails').value.trim() || 'None provided'
+  };
+  try {
+    const r = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await r.json();
+    if (!r.ok || !result.success) throw new Error(result.message || 'HTTP ' + r.status);
+    wStatus('ok', 'Thanks! Your enquiry has been sent. I\'ll be in touch with a quote.');
+    const firstName = customerName.split(' ')[0];
+    $('#webForm').reset();
+    window.location.href = THANK_YOU_URL + '?n=' + encodeURIComponent(firstName);
+  } catch (err) {
+    wStatus('bad', 'Something went wrong sending your enquiry. Please try again or WhatsApp ' + CONFIG.phoneDisplay + '.');
+  } finally { btn.disabled = false; btn.textContent = 'Send website enquiry'; }
+});
+
+$('#wWaBtn').addEventListener('click', () => {
+  if (!validateWeb()) return;
+  const msg = ['Hi Stefan, I\'d like a website quote.',
+    'Name: ' + $('#wname').value.trim(), 'Business: ' + $('#wbiz').value.trim(),
+    'Phone: ' + $('#wphone').value.trim(), 'Email: ' + ($('#wemail').value.trim() || 'n/a'),
+    'Type: ' + $('#wtype').value, 'Pages: ' + $('#wpages').value,
+    'Existing site: ' + $('#wexisting').value,
+    'Features: ' + (webFeatures().join(', ') || 'n/a'),
+    'Details: ' + ($('#wdetails').value.trim() || 'n/a')].join('\n');
   window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 });
 
