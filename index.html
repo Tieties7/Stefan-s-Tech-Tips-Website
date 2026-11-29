@@ -135,7 +135,7 @@ section{padding:96px 0}
 .topbar a{color:var(--accent);font-weight:700}
 header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .bar{display:flex;align-items:center;gap:12px;min-height:72px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:800 1.1rem var(--head);letter-spacing:-.02em;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:800 1.1rem var(--head);letter-spacing:-.02em;flex:none}
 .logo{height:44px;width:auto;max-width:150px;border-radius:10px;object-fit:contain}
 .mono{width:40px;height:40px;border-radius:12px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:800 1.25rem var(--head)}
 nav.main{margin-left:auto}
@@ -261,7 +261,7 @@ footer .note{color:#9fb0cc}
 .js .rv.in{opacity:1;transform:none}
 
 /* Header collapses earlier so nothing wraps */
-@media (max-width:1200px){
+@media (max-width:1360px){
   .burger{display:grid;order:4}
   .actions{order:2;margin-left:auto}
   .theme{order:3}
@@ -295,7 +295,7 @@ footer .note{color:#9fb0cc}
 @media (max-width:480px){
   .wrap{width:min(1120px,100% - 32px)}
   .bar{min-height:64px;gap:8px}
-  .brand{font-size:1rem}
+  .brand{font-size:1rem;flex:0 1 auto;min-width:0}
   .logo{height:38px;max-width:110px}
   .brand span{overflow:hidden;text-overflow:ellipsis}
   section{padding:52px 0}
@@ -583,7 +583,7 @@ const CONFIG = {
   instagram: 'https://www.instagram.com/stefantechtips/',
   email: 'stefantechtips2@gmail.com',
   hoursText: 'Monday to Saturday, 10:00 to 19:00, by appointment only',
-  openHour: 10, closeHour: 17,
+  openHour: 10, closeHour: 19,
   days: ['Today / ASAP', 'Tomorrow', 'Later this week', 'Weekend'],
   services: [
     { id: 'assess',  name: 'Quick workshop assessment', min: 150, max: 150,
