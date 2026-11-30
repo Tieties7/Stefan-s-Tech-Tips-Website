@@ -245,7 +245,7 @@ details p{padding:0 24px;margin:0 0 20px;color:var(--muted)}
 
 footer{background:var(--ink);color:#c3cde0;border-top:1px solid var(--border);padding:64px 0 32px}
 :root[data-theme="dark"] footer{background:#070b15}
-.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none;color:#e6ecf8;display:inline-block;padding:3px 0}
 footer a:hover{text-decoration:underline}
@@ -253,6 +253,23 @@ footer h3,footer .brand{color:#fff}
 footer .brand{margin-bottom:10px}
 footer .note{color:#9fb0cc}
 .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:20px;color:#9fb0cc;font-size:.9rem}
+
+/* Footer link button + support ticket dialog */
+.linkbtn{background:none;border:0;padding:3px 0;font:inherit;color:#e6ecf8;cursor:pointer;text-align:left}
+.linkbtn:hover{text-decoration:underline}
+dialog.ticket{width:min(520px,100% - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+dialog.ticket::backdrop{background:rgba(5,10,20,.65)}
+.ticket-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ticket-head h2{font-size:1.5rem;margin:0 0 6px}
+.xbtn{background:none;border:1px solid var(--border);border-radius:99px;width:42px;height:42px;color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none}
+.xbtn:hover{border-color:var(--primary);background:var(--tint)}
+form.tform{grid-template-columns:1fr;gap:16px;margin-top:20px}
+dialog.legal{width:min(760px,100% - 32px)}
+.legal-body{margin-top:18px;font-size:.97rem}
+.legal-body h3{margin:1.6em 0 .4em;font-size:1.1rem}
+.legal-body ul{padding-left:20px;margin:0 0 1em}
+.legal-body li{margin-bottom:.4em}
+
 .mbar{display:none}
 
 .web{background:var(--ink);color:#fff}
@@ -571,10 +588,317 @@ footer .note{color:#9fb0cc}
           <li><a href="#webdesign">Web Design</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
+      <div>
+        <h3>Terms and Support</h3>
+        <ul>
+          <li><button type="button" class="linkbtn" id="openTerms">Terms and Conditions</button></li>
+          <li><button type="button" class="linkbtn" id="openPopia">POPIA Statement</button></li>
+          <li><button type="button" class="linkbtn" id="openAffil">Affiliation</button></li>
+          <li><button type="button" class="linkbtn" id="openTicket">Create a support ticket</button></li>
+        </ul>
+      </div>
     </div>
     <p class="copy">&copy; <span id="year">2026</span> Stefan's Tech Tips. Drop-off workshop, Hermanus, Western Cape.</p>
   </div>
 </footer>
+
+<dialog class="ticket legal" id="termsDialog" aria-labelledby="termsTitle">
+  <div class="ticket-head">
+    <div>
+      <h2 id="termsTitle">Terms and Conditions</h2>
+      <p class="note" style="margin:0">Stefan's Tech Tips | Last updated: 30 November 2026</p>
+    </div>
+    <button type="button" class="xbtn" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="legal-body">
+    <h3>1. About these terms</h3>
+    <p>These Terms and Conditions apply to all services supplied by Stefan's Tech Tips ("I", "me", "my"), and to your use of www.stefantechtips.co.za (the "Website"). By booking a service, dropping off a device, requesting a quote or using the Website, you ("you", "the customer") agree to these terms.</p>
+    <p>Please read them carefully. If you do not agree with them, please do not use the Website or my services. Nothing in these terms limits any right you have under the Consumer Protection Act 68 of 2008 (CPA) or any other South African law that cannot lawfully be limited or excluded.</p>
+
+    <h3>2. Services</h3>
+    <p>I offer the following services:</p>
+    <ul>
+      <li><strong>PC and laptop repairs:</strong> diagnostics, tune-ups, virus and malware removal, hardware repairs and upgrades, and Windows reinstalls, on Windows desktops and laptops and Apple MacBooks.</li>
+      <li><strong>Game console repairs:</strong> PlayStation and Xbox consoles, and other devices on request.</li>
+      <li><strong>Web design:</strong> simple websites for small businesses, quoted per project.</li>
+    </ul>
+    <p>Repairs are done on a drop-off basis at my private home workshop in Hermanus. The exact address is shared only once your appointment has been confirmed. I do not offer walk-in service, and I do not currently offer on-site or call-out repairs.</p>
+
+    <h3>3. Bookings and appointments</h3>
+    <p>3.1 All drop-offs are by appointment only. Workshop hours are Monday to Saturday, 10:00 to 19:00. The workshop is closed on Sundays and on any dates shown as unavailable on the Website.</p>
+    <p>3.2 Submitting a booking form or WhatsApp message is a request, not a confirmed booking. A booking is confirmed only when I reply by WhatsApp or phone with a date and time.</p>
+    <p>3.3 If you cannot keep your appointment, please let me know as soon as possible so that the time can be given to someone else.</p>
+    <p>3.4 Please do not come to my address without a confirmed appointment.</p>
+
+    <h3>4. Drop-off and what to bring</h3>
+    <p>4.1 For laptops, please bring the charger. For desktop computers, please bring the tower only. Cables are not needed unless a special adapter is required.</p>
+    <p>4.2 When you drop off a device, I will inspect it and tell you what is needed. You will be told the labour cost and the cost of any parts before I carry out work that costs money.</p>
+    <p>4.3 You confirm that you are the owner of the device, or that you are authorised by the owner to have it repaired.</p>
+    <p>4.4 Please remove any SIM cards, memory cards, discs or accessories that you do not want me to handle. Please also tell me about any passwords or login details I will need to test the device. Any password you share will be used only for the repair and will not be recorded or kept after the job is done.</p>
+
+    <h3>5. Pricing and payment</h3>
+    <p>5.1 Labour is charged at a flat rate per service, between R150 and R500, as shown on the Website. All prices are in South African Rand (ZAR).</p>
+    <p>5.2 The cost calculator on the Website gives an estimate of labour only. It is not a final quote. The final labour price is confirmed when I inspect your device.</p>
+    <p>5.3 Parts, such as SSDs or RAM, are not included in the labour rate. They are quoted separately and ordered at cost. I will get your approval before ordering any parts.</p>
+    <p>5.4 Web design is not covered by the workshop rates. It is quoted per project, and I will send you a quote before any work starts. The payment terms for web design (including any deposit) will be set out in that quote.</p>
+    <p>5.5 Payment is due when you collect your repaired device, unless we agree otherwise in writing. Payment methods will be confirmed when your appointment is booked.</p>
+    <p>5.6 I may keep a device until the amount owing for work done on it has been paid in full.</p>
+
+    <h3>6. No fix, no fee</h3>
+    <p>6.1 If I cannot diagnose or fix the problem after inspecting your device, you do not pay for the attempt.</p>
+    <p>6.2 This guarantee applies to labour. It does not apply to parts that I ordered with your approval, which are payable if they were ordered at your request, or to a fault that is different from the one you reported or that appears after the original repair is complete.</p>
+    <p>6.3 If you decide not to go ahead with a repair after I have given you a quote, I will not charge for the inspection.</p>
+
+    <h3>7. Your data, files and backups</h3>
+    <p>7.1 Please back up anything that matters to you before dropping off your device. Repairs involving storage, operating systems or hardware can lead to data loss, even when I take care.</p>
+    <p>7.2 Only the <strong>Full package</strong> includes a personal file backup before a reinstall. Other services do not intend to touch your files.</p>
+    <p>7.3 I cannot recover files from physically damaged or failed drives.</p>
+    <p>7.4 Any files that I back up for you are used only to complete your repair. I will delete them once your device has been returned and you have confirmed that your files are present, or within a reasonable time after collection.</p>
+    <p>7.5 I will not deliberately open, copy, share or keep your personal files, photos, messages or documents beyond what is needed to carry out the repair. Further information on how personal information is handled is in my POPIA Statement.</p>
+
+    <h3>8. Repairs, risks and warranties</h3>
+    <p>8.1 I will carry out work with reasonable skill and care, as the CPA requires.</p>
+    <p>8.2 Some devices are old, already damaged, or have faults that only appear once they are opened or tested. I will tell you what I find and what I recommend.</p>
+    <p>8.3 Opening a device or replacing parts may void the manufacturer's warranty. Please tell me before the repair if your device is still under warranty.</p>
+    <p>8.4 Where I supply new parts, they carry the manufacturer's or supplier's warranty, which I will explain to you when I quote. If a repaired item fails again because of my workmanship, please contact me and I will put it right at no charge for labour.</p>
+    <p>8.5 I am not responsible for problems caused by water or liquid damage, drops, power surges, viruses picked up after the repair, or any new fault unrelated to the work I did.</p>
+    <p>8.6 If something goes wrong during a repair that damages your device or data, I will tell you honestly and promptly.</p>
+
+    <h3>9. Collection and uncollected devices</h3>
+    <p>9.1 I will message you on WhatsApp or phone when your device is ready. Please collect it within 14 days of that message.</p>
+    <p>9.2 If I cannot reach you and the device has not been collected within 90 days of my first attempt to contact you, I may, after sending a final written notice to the contact details you gave me, dispose of the device or sell it to recover the amounts owing, as the law allows.</p>
+    <p>9.3 Please check your device before leaving and tell me straight away about any problem you notice.</p>
+
+    <h3>10. Limitation of liability</h3>
+    <p>10.1 To the extent allowed by law, I am not liable for indirect or consequential loss, such as loss of profit, loss of business or loss of data, arising from my services or from using the Website.</p>
+    <p>10.2 To the extent allowed by law, my total liability to you for any claim relating to a repair is limited to the amount you paid me for that repair.</p>
+    <p>10.3 Nothing in these terms excludes or limits liability for gross negligence, intentional misconduct, or anything else that cannot lawfully be excluded or limited under the CPA or other law.</p>
+
+    <h3>11. Web design services</h3>
+    <p>11.1 Every web design project begins with a written quote that describes the scope, price, timeline and payment terms. Work starts only after you accept the quote.</p>
+    <p>11.2 You must provide the text, images, logos and other content for your website, or agree with me beforehand if I will source it. You confirm that you have the right to use anything you give me and that it does not infringe anyone else's rights.</p>
+    <p>11.3 Changes outside the agreed scope may be quoted separately.</p>
+    <p>11.4 Unless the quote says otherwise, you own the content of the finished website once the quote is paid in full. Third-party services such as domain registration, hosting and plug-ins are subject to their own terms and fees.</p>
+
+    <h3>12. Use of the Website</h3>
+    <p>12.1 The Website is provided for information about my services and to let you contact me and make bookings. You agree not to misuse it, including by sending spam, trying to gain unauthorised access, or submitting false or harmful information.</p>
+    <p>12.2 I take care to keep the information on the Website accurate, but prices, hours and availability can change. The confirmed quote or appointment I give you is what applies.</p>
+    <p>12.3 The Website's text, logo, design and other content belong to Stefan's Tech Tips and may not be copied or reused without my permission.</p>
+    <p>12.4 The Website may link to third-party sites such as WhatsApp, Facebook and Instagram. I am not responsible for their content or privacy practices.</p>
+
+    <h3>13. Privacy</h3>
+    <p>I collect and use personal information in line with the Protection of Personal Information Act 4 of 2013 (POPIA). Please read my POPIA Statement (linked in the footer of this Website), which forms part of these terms.</p>
+
+    <h3>14. Communication</h3>
+    <p>By giving me your phone number, WhatsApp number or email address, you agree that I may contact you about your booking, quote or repair. I will not send you marketing messages unless you agree to receive them.</p>
+
+    <h3>15. Complaints and support</h3>
+    <p>If you are unhappy with my service or something went wrong with a booking, please use "Create a support ticket" in the footer of this Website, or contact me on 084 022 9779 or at stefantechtips2@gmail.com so that I can try to put things right. If we cannot resolve the matter, you may approach the National Consumer Commission, the consumer goods and services ombud or any other body allowed by law.</p>
+
+    <h3>16. Changes to these terms</h3>
+    <p>I may update these terms from time to time. The version on the Website on the date of your booking applies to your job. The date of the latest update is shown at the top of these terms.</p>
+
+    <h3>17. General</h3>
+    <p>17.1 These terms are governed by the laws of the Republic of South Africa.</p>
+    <p>17.2 You agree to the jurisdiction of the South African courts, and the magistrates' court with jurisdiction in the Western Cape will be the court of first instance where the law allows.</p>
+    <p>17.3 If any part of these terms is found to be invalid or unenforceable, the rest remains in force.</p>
+    <p>17.4 These terms, together with the POPIA Statement and any written quote, are the whole agreement between you and me for the service concerned.</p>
+
+    <h3>18. Contact</h3>
+    <p><strong>Stefan's Tech Tips</strong><br>Hermanus, Western Cape (exact address shared once an appointment is confirmed)<br>Phone / WhatsApp: 084 022 9779<br>Email: stefantechtips2@gmail.com<br>Website: www.stefantechtips.co.za</p>
+  </div>
+</dialog>
+
+<dialog class="ticket legal" id="popiaDialog" aria-labelledby="popiaTitle">
+  <div class="ticket-head">
+    <div>
+      <h2 id="popiaTitle">POPIA Statement</h2>
+      <p class="note" style="margin:0">Stefan's Tech Tips | Last updated: 30 November 2026</p>
+    </div>
+    <button type="button" class="xbtn" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="legal-body">
+    <h3>1. Purpose of this statement</h3>
+    <p>Stefan's Tech Tips respects your privacy and is committed to protecting your personal information in line with the Protection of Personal Information Act 4 of 2013 (POPIA). This statement explains what personal information I collect, why I collect it, how I use and protect it, and what your rights are.</p>
+    <p>In this statement, "I", "me" and "my" mean Stefan's Tech Tips. "You" means anyone who uses www.stefantechtips.co.za (the "Website"), books a repair, drops off a device, or asks about web design.</p>
+
+    <h3>2. Responsible party and Information Officer</h3>
+    <p>I am the "responsible party" for the personal information described here. I act as my own Information Officer.</p>
+    <p><strong>Responsible party:</strong> Stefan's Tech Tips, Hermanus, Western Cape<br><strong>Information Officer:</strong> Stefan, owner of Stefan's Tech Tips<br><strong>Email:</strong> stefantechtips2@gmail.com<br><strong>Phone / WhatsApp:</strong> 084 022 9779</p>
+
+    <h3>3. What personal information I collect</h3>
+    <p>I collect only what I need to provide my services. Depending on how you deal with me, this may include:</p>
+    <ul>
+      <li><strong>Booking information:</strong> your full name, phone or WhatsApp number, preferred date and time, the service you need, and details about your device and its problem.</li>
+      <li><strong>Website enquiry information:</strong> your name, business name, phone or WhatsApp number, email address (optional), the kind of website you want, the number of pages, whether you already have a website or domain, how you prefer to be contacted, and any other details you choose to give me.</li>
+      <li><strong>Support tickets:</strong> your name, phone or WhatsApp number, the booking date and time (if you give it) and the details of the problem you report.</li>
+      <li><strong>Communication records:</strong> messages you send me by WhatsApp, phone, email, Facebook or Instagram.</li>
+      <li><strong>Device information:</strong> the make, model, condition and fault of the device you bring in, and passwords or login details that you choose to share so I can test it.</li>
+      <li><strong>Files on your device:</strong> when I repair your device, I may have access to the files stored on it. Where you choose the Full package, I make a personal file backup before a reinstall. I do not look through your files except where this is needed to do the repair.</li>
+      <li><strong>Basic technical data:</strong> like most websites, the Website's hosting service may automatically record technical information such as your IP address, browser type and the pages you visit.</li>
+    </ul>
+    <p>I do not knowingly collect the personal information of children. If you are under 18, please ask a parent or guardian to contact me on your behalf.</p>
+    <p>I do not collect special personal information (such as health, religion, race or biometric data) and I ask that you do not send any to me. If your device contains such information, I will treat it as confidential and will not use it for any purpose other than completing the repair.</p>
+
+    <h3>4. Why I collect your information</h3>
+    <p>I use your personal information only for the following purposes:</p>
+    <ul>
+      <li>To respond to your enquiry, confirm your appointment and share the drop-off address.</li>
+      <li>To inspect, diagnose, repair and return your device, and to tell you when it is ready.</li>
+      <li>To prepare quotes and invoices, receive payment and keep the records I need.</li>
+      <li>To design and deliver a website for you, where you have asked me to.</li>
+      <li>To deal with queries, support tickets, complaints or warranty issues after a job.</li>
+      <li>To meet my legal and tax obligations.</li>
+      <li>To protect the security of the Website and my workshop.</li>
+    </ul>
+    <p>I will not use your information for marketing unless you have agreed to it. I do not sell, rent or trade your personal information.</p>
+
+    <h3>5. Lawful basis for processing</h3>
+    <p>I process your personal information because:</p>
+    <ul>
+      <li>it is necessary to carry out the agreement between you and me (for example, to repair your device or build your website);</li>
+      <li>you have given your consent, for example by sending me your details through a form or message;</li>
+      <li>the law requires me to keep certain records; or</li>
+      <li>it is necessary for my legitimate business interests, which do not override your rights, such as keeping the Website secure.</li>
+    </ul>
+    <p>Where I rely on your consent, you may withdraw it at any time. Withdrawing consent does not affect what I did before you withdrew it, and it may mean that I can no longer provide the service.</p>
+
+    <h3>6. Who I share your information with</h3>
+    <p>I keep your personal information private. I may share it only with:</p>
+    <ul>
+      <li><strong>Service providers</strong> that help me run my business, such as the Website's hosting and form-handling providers, WhatsApp (Meta), email providers, and suppliers of parts if a part must be ordered in your name. These providers may only use your information to provide their service to me.</li>
+      <li><strong>Payment providers or banks</strong>, where you pay me electronically.</li>
+      <li><strong>Authorities</strong>, where I am required by law, a court order or a legal process, or where it is needed to protect my rights.</li>
+    </ul>
+    <p>I will not share the contents of your device with anyone else.</p>
+
+    <h3>7. Cross-border transfers</h3>
+    <p>Some of the services I use, such as WhatsApp, Google (Gmail) and certain website hosts, store information on servers outside South Africa. Where this happens, I take reasonable steps to make sure the provider offers a level of protection similar to POPIA, as section 72 of POPIA requires.</p>
+
+    <h3>8. How long I keep your information</h3>
+    <p>I keep personal information only for as long as it is needed for the purpose it was collected for, or as the law requires. As a guide:</p>
+    <ul>
+      <li><strong>Booking, enquiry and support ticket details:</strong> kept for up to 12 months after the job or enquiry has ended, unless I need them for a warranty claim or a legal reason.</li>
+      <li><strong>Invoices and payment records:</strong> kept for the period the tax laws require, which is currently five years.</li>
+      <li><strong>File backups from your device:</strong> deleted after your device has been returned and you have confirmed that your files are present, or within a reasonable time after collection.</li>
+      <li><strong>Passwords or login details you give me:</strong> used only for the repair and not recorded or kept after the job is done.</li>
+    </ul>
+    <p>When information is no longer needed, I delete it or make sure it can no longer be linked to you.</p>
+
+    <h3>9. How I protect your information</h3>
+    <p>I take reasonable technical and organisational measures to protect your personal information against loss, damage, unauthorised access or misuse. These include:</p>
+    <ul>
+      <li>keeping devices and backups in my private home workshop, which is not open to the public;</li>
+      <li>sharing the address only once an appointment is confirmed;</li>
+      <li>using password-protected computers and accounts, and keeping my own software up to date;</li>
+      <li>limiting access to your information to me alone, as the owner;</li>
+      <li>using secure, reputable providers for the Website, email and messaging; and</li>
+      <li>deleting backups and data when they are no longer needed.</li>
+    </ul>
+    <p>No method of storage or transmission is completely secure. If I become aware of a security compromise that affects your personal information, I will notify the Information Regulator and you, as POPIA requires.</p>
+
+    <h3>10. Your rights under POPIA</h3>
+    <p>You have the right to:</p>
+    <ul>
+      <li>ask me to confirm whether I hold personal information about you;</li>
+      <li>ask for a copy of that information and to know who it has been shared with;</li>
+      <li>ask me to correct or update personal information that is inaccurate, incomplete or out of date;</li>
+      <li>ask me to delete or destroy personal information that I am no longer allowed to keep;</li>
+      <li>object to the processing of your personal information, on reasonable grounds;</li>
+      <li>withdraw your consent at any time;</li>
+      <li>not have your personal information used for direct marketing without your consent; and</li>
+      <li>lodge a complaint with the Information Regulator (see section 13).</li>
+    </ul>
+    <p>To use any of these rights, please contact me using the details in section 2. I may ask you to prove your identity first so that I do not give your information to the wrong person. I will respond within a reasonable time.</p>
+
+    <h3>11. Website, cookies and third-party links</h3>
+    <p>The Website is a simple, lightweight website. It does not need an account or login. It may use basic technical or essential cookies, or similar technology, to make the site work properly. It stores your light or dark display choice in your browser. If I add analytics or advertising tools in future, I will update this statement.</p>
+    <p>The Website contains links to WhatsApp, Facebook and Instagram, and the booking, enquiry and support ticket forms offer a WhatsApp option. When you use these, your information is handled by those platforms under their own privacy policies, and I am not responsible for their practices.</p>
+
+    <h3>12. Direct marketing</h3>
+    <p>I will only send you marketing messages if you have given me your consent. You may opt out at any time by telling me by WhatsApp, phone or email, and I will stop.</p>
+
+    <h3>13. Complaints</h3>
+    <p>If you believe I have not handled your personal information properly, please contact me first so that I can try to put it right. You also have the right to complain to the Information Regulator of South Africa:</p>
+    <p><strong>Information Regulator (South Africa)</strong><br>Website: www.inforegulator.org.za<br>Complaints email: POPIAComplaints@inforegulator.org.za<br>General enquiries: enquiries@inforegulator.org.za<br>Postal address: P.O. Box 31533, Braamfontein, Johannesburg, 2017</p>
+
+    <h3>14. Consent</h3>
+    <p>By using the Website, submitting a booking, enquiry or support ticket form, messaging me, or dropping off a device, you confirm that you have read this statement and consent to your personal information being processed as described in it. Where you give me someone else's information (for example, a friend or colleague's contact details), you confirm that you have their permission to do so.</p>
+
+    <h3>15. Changes to this statement</h3>
+    <p>I may update this statement from time to time. The latest version will always be on the Website, with the date of the last update shown at the top.</p>
+
+    <h3>16. Contact</h3>
+    <p><strong>Stefan's Tech Tips</strong><br>Hermanus, Western Cape<br>Phone / WhatsApp: 084 022 9779<br>Email: stefantechtips2@gmail.com<br>Website: www.stefantechtips.co.za</p>
+  </div>
+</dialog>
+
+<dialog class="ticket legal" id="affilDialog" aria-labelledby="affilTitle">
+  <div class="ticket-head">
+    <div>
+      <h2 id="affilTitle">Affiliation Statement</h2>
+      <p class="note" style="margin:0">Stefan's Tech Tips | Last updated: 30 November 2026</p>
+    </div>
+    <button type="button" class="xbtn" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="legal-body">
+    <h3>1. Our independence</h3>
+    <p>Stefan's Tech Tips ("I", "me", "my") is an independent business. I am not affiliated with, sponsored by, endorsed by, authorised by or in any way officially connected to any of the companies whose devices I work on. This includes, but is not limited to, Sony (PlayStation), Microsoft (Xbox), Apple (Mac and MacBook), and the makers of Windows computers, laptops, components and peripherals.</p>
+
+    <h3>2. Brand names and trademarks</h3>
+    <p>2.1 All product names, brand names, logos and trademarks mentioned on this Website, such as PlayStation, Xbox, Apple, MacBook, Windows and any others, belong to their respective owners.</p>
+    <p>2.2 I use these names only to describe the types of devices I repair and to tell you clearly what I can work on. Using a name does not mean that the owner of that brand has any link to my business or approves of my services.</p>
+    <p>2.3 I do not claim ownership of any third-party trademark, and I do not use third-party logos on this Website.</p>
+
+    <h3>3. Independent repairs, not official service</h3>
+    <p>3.1 I am an independent repair workshop. I am not an authorised service provider, certified technician or official repair centre for any manufacturer unless I clearly say so in writing.</p>
+    <p>3.2 Repairs, upgrades, cleaning and software work done by me are carried out on my own account and under my own responsibility, and are not carried out on behalf of, or backed by, the manufacturer of your device.</p>
+    <p>3.3 I do not have special access to manufacturer systems, and I cannot process manufacturer warranty, insurance or recall claims on your behalf.</p>
+
+    <h3>4. Manufacturer warranties</h3>
+    <p>4.1 Opening a device or replacing parts may affect the manufacturer's warranty or any extended care plan, such as AppleCare. If your device is still under warranty, please contact the manufacturer or its authorised service provider first, or tell me before the repair so that you can make an informed choice.</p>
+    <p>4.2 My own repair terms, including what is covered and what is not, are set out in the Terms and Conditions, which are available in the footer of this Website.</p>
+
+    <h3>5. Parts and software</h3>
+    <p>5.1 Parts that I supply, such as SSDs, RAM or power supplies, are sourced from suppliers of my choice. Unless I tell you otherwise when I quote, they may be compatible or third-party parts and are not necessarily made by the manufacturer of your device. I will tell you what type of part is being used and get your approval before I order it.</p>
+    <p>5.2 Operating systems and software that I install, such as Windows, remain the property of their owners and are subject to their licence terms. I do not supply pirated or unlicensed software. You are responsible for having a valid licence or product key for the software on your device, unless we agree otherwise in writing.</p>
+    <p>5.3 Console and device features, firmware and online services (such as PlayStation Network or Xbox Live) are controlled by their manufacturers. I do not control them and I am not responsible for changes to, or restrictions on, those services.</p>
+
+    <h3>6. No endorsement or recommendation</h3>
+    <p>6.1 Nothing on this Website is a recommendation or endorsement of any manufacturer, brand or product. Any comparison or advice I give about your device is my own independent opinion.</p>
+    <p>6.2 References on this Website to other businesses or platforms, such as WhatsApp, Facebook and Instagram, are provided for your convenience only and do not mean that I am affiliated with them.</p>
+
+    <h3>7. Questions about this statement</h3>
+    <p>If you are a brand owner and believe that something on this Website uses your name or trademark incorrectly, please contact me and I will review it promptly. For any other questions about this statement, please contact me using the details below.</p>
+
+    <h3>8. Changes to this statement</h3>
+    <p>I may update this statement from time to time. The latest version will always be on the Website, with the date of the last update shown at the top.</p>
+
+    <h3>9. Contact</h3>
+    <p><strong>Stefan's Tech Tips</strong><br>Hermanus, Western Cape<br>Phone / WhatsApp: 084 022 9779<br>Email: stefantechtips2@gmail.com<br>Website: www.stefantechtips.co.za</p>
+  </div>
+</dialog>
+
+<dialog class="ticket" id="ticketDialog" aria-labelledby="ticketTitle">
+  <div class="ticket-head">
+    <div>
+      <h2 id="ticketTitle">Create a support ticket</h2>
+      <p class="note" style="margin:0">Something went wrong with your booking or enquiry? Tell me here and I'll pick it up on WhatsApp.</p>
+    </div>
+    <button type="button" class="xbtn" id="ticketClose" aria-label="Close">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <form id="ticketForm" class="tform" novalidate>
+    <div class="f"><label for="tcat">What do you need help with? *</label><select id="tcat" name="tcat"></select><div class="err" id="err-tcat"></div></div>
+    <div class="f"><label for="tname">Your name *</label><input type="text" id="tname" autocomplete="name"><div class="err" id="err-tname"></div></div>
+    <div class="f"><label for="tphone">Phone / WhatsApp *</label><input type="tel" id="tphone" autocomplete="tel" inputmode="tel"><div class="err" id="err-tphone"></div></div>
+    <div class="f"><label for="tbooking">Booking date and time (if you chose one)</label><input type="text" id="tbooking" placeholder="e.g. Friday 12 December, 14:00"></div>
+    <div class="f"><label for="tmsg">What happened? *</label><textarea id="tmsg" placeholder="e.g. I pressed Send booking request and got an error message"></textarea><div class="err" id="err-tmsg"></div></div>
+    <button class="btn btn-wa" type="submit">Send ticket on WhatsApp</button>
+    <div class="status" id="tStatus" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
 
 <div class="mbar">
   <a class="btn btn-wa" href="https://wa.me/27840229779" data-wa>WhatsApp</a>
@@ -790,7 +1114,7 @@ $('#bookForm').addEventListener('submit', async ev => {
     $('#bookForm').reset();
     window.location.href = THANK_YOU_URL + '?n=' + encodeURIComponent(firstName);
   } catch (err) {
-    status('bad', 'Something went wrong sending your request. Please try again or WhatsApp ' + CONFIG.phoneDisplay + '.');
+    status('bad', 'Something went wrong sending your request. Please try again or WhatsApp ' + CONFIG.phoneDisplay + '.'); openTicket('Failed to submit');
   } finally { btn.disabled = false; btn.textContent = 'Send booking request'; }
 });
 
@@ -871,7 +1195,7 @@ $('#webForm').addEventListener('submit', async ev => {
     $('#webForm').reset();
     window.location.href = THANK_YOU_URL + '?n=' + encodeURIComponent(firstName);
   } catch (err) {
-    wStatus('bad', 'Something went wrong sending your enquiry. Please try again or WhatsApp ' + CONFIG.phoneDisplay + '.');
+    wStatus('bad', 'Something went wrong sending your enquiry. Please try again or WhatsApp ' + CONFIG.phoneDisplay + '.'); openTicket('Failed to submit');
   } finally { btn.disabled = false; btn.textContent = 'Send website enquiry'; }
 });
 
@@ -885,6 +1209,67 @@ $('#wWaBtn').addEventListener('click', () => {
     'Features: ' + (webFeatures().join(', ') || 'n/a'),
     'Details: ' + ($('#wdetails').value.trim() || 'n/a')].join('\n');
   window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+/* ---------- Support ticket (opens WhatsApp with the ticket pre-filled) ---------- */
+const TICKET_CATEGORIES = ['Failed to submit', 'General support'];
+const tDlg = $('#ticketDialog');
+$('#tcat').innerHTML = '<option value="">Select a category</option>' + TICKET_CATEGORIES.map(c => `<option>${esc(c)}</option>`).join('');
+
+function openTicket(category) {
+  if (category) $('#tcat').value = category;
+  if (!$('#tname').value) $('#tname').value = $('#name').value || $('#wname').value || '';
+  if (!$('#tphone').value) $('#tphone').value = $('#phone').value || $('#wphone').value || '';
+  $('#tStatus').className = 'status'; $('#tStatus').textContent = '';
+  if (!tDlg.open) tDlg.showModal();
+}
+$('#openTicket').addEventListener('click', () => openTicket());
+$('#ticketClose').addEventListener('click', () => tDlg.close());
+tDlg.addEventListener('click', e => { if (e.target === tDlg) tDlg.close(); }); // click outside to close
+
+const ticketRef = () => {
+  const d = new Date();
+  return 'ST-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.floor(1000 + Math.random() * 9000);
+};
+function validateTicket() {
+  const e = {};
+  if (!$('#tcat').value) e.tcat = 'Please choose a category.';
+  if ($('#tname').value.trim().length < 2) e.tname = 'Please enter your name.';
+  const digits = $('#tphone').value.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 12) e.tphone = 'Please enter a valid phone or WhatsApp number.';
+  if ($('#tmsg').value.trim().length < 5) e.tmsg = 'Please tell me what happened.';
+  ['tcat', 'tname', 'tphone', 'tmsg'].forEach(k => {
+    $('#err-' + k).textContent = e[k] || '';
+    $('#' + k).setAttribute('aria-invalid', e[k] ? 'true' : 'false');
+  });
+  const first = Object.keys(e)[0];
+  if (first) $('#' + first).focus();
+  return !Object.keys(e).length;
+}
+$('#ticketForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  if (!validateTicket()) return;
+  const ref = ticketRef();
+  const msg = [
+    'Support ticket ' + ref,
+    'Category: ' + $('#tcat').value,
+    'Name: ' + $('#tname').value.trim(),
+    'Phone: ' + $('#tphone').value.trim(),
+    'Booking: ' + ($('#tbooking').value.trim() || 'n/a'),
+    'Details: ' + $('#tmsg').value.trim()
+  ].join('\n');
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  const s = $('#tStatus'); s.className = 'status ok';
+  s.textContent = 'Ticket ' + ref + ' is ready. Press send in WhatsApp to submit it. Quote this reference if you follow up.';
+  $('#tmsg').value = ''; $('#tbooking').value = '';
+});
+
+/* ---------- Terms and POPIA dialogs (shown on this page, no external links) ---------- */
+[['openTerms', 'termsDialog'], ['openPopia', 'popiaDialog'], ['openAffil', 'affilDialog']].forEach(([btnId, dlgId]) => {
+  const dlg = $('#' + dlgId);
+  $('#' + btnId).addEventListener('click', () => { dlg.showModal(); dlg.scrollTop = 0; });
+  $('.xbtn', dlg).addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 });
 
 const burger = $('#burger'), nav = $('#nav');
