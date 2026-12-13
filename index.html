@@ -285,6 +285,16 @@ dialog.legal{width:min(760px,100% - 32px)}
 .web .btn-ghost:hover{border-color:#fff;color:#fff}
 .web .price-line{margin:20px 0 28px;font-weight:600;color:#fff}
 
+/* Google review section */
+.review-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.stars{display:flex;gap:4px;margin:0 0 18px;color:var(--accent)}
+.stars svg{width:32px;height:32px;fill:currentColor;stroke:none}
+.review-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:32px}
+.review-card .qr{background:#fff;padding:14px;border-radius:20px;border:1px solid var(--border);line-height:0}
+.review-card .qr img{width:min(220px,100%);height:auto;display:block;image-rendering:pixelated}
+.review-card p{margin:0}
+.review-card .note{max-width:30ch}
+
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .js .rv.in{opacity:1;transform:none}
 
@@ -302,8 +312,9 @@ dialog.legal{width:min(760px,100% - 32px)}
 @media (max-width:860px){
   .actions{display:none}
   .theme{margin-left:auto}
-  .hero-grid,.calc,.two,.fgrid,form,.web-grid{grid-template-columns:1fr}
+  .hero-grid,.calc,.two,.fgrid,form,.web-grid,.review-grid{grid-template-columns:1fr}
   .web-grid{gap:32px}
+  .review-grid{gap:28px}
   .card.feat{grid-template-columns:1fr}
   section{padding:64px 0}
   .hero{padding:44px 0 56px}
@@ -368,6 +379,7 @@ dialog.legal{width:min(760px,100% - 32px)}
         <li><a href="#book">Book Drop-Off</a></li>
         <li><a href="#webdesign">Web Design</a></li>
         <li><a href="#dropoff">Drop-Off Info</a></li>
+        <li><a href="#review">Leave a Review</a></li>
       </ul>
     </nav>
     <div class="actions">
@@ -559,6 +571,33 @@ dialog.legal{width:min(760px,100% - 32px)}
       <p>Yes! I work on PlayStations and Xbox. Please contact me if you have a more unusual problem.</p></details>
   </div>
 </section>
+
+<section id="review">
+  <div class="wrap review-grid">
+    <div>
+      <div class="stars rv" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+      </div>
+      <h2 class="rv">Happy with my work? Leave a review</h2>
+      <p class="lead rv">Your feedback helps other people in Hermanus find a repair service they can trust, and it helps me improve. It only takes a minute on Google.</p>
+      <div class="ctas">
+        <a class="btn btn-cta" href="https://g.page/r/CXJKydAu8lhqEBM/review" target="_blank" rel="noopener noreferrer" data-review>Leave a Google review</a>
+        <a class="btn btn-ghost" href="https://wa.me/27840229779" data-wa>Questions? WhatsApp me</a>
+      </div>
+    </div>
+    <div class="box review-card rv">
+      <h3>Scan to review on your phone</h3>
+      <a class="qr" href="https://g.page/r/CXJKydAu8lhqEBM/review" target="_blank" rel="noopener noreferrer" aria-label="Open the Google review page">
+        <img src="data:image/png;base64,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" alt="QR code to leave Stefan's Tech Tips a Google review" width="220" height="220" loading="lazy">
+      </a>
+      <p class="note">Point your phone camera at the code, or tap it to open the review page.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -585,7 +624,7 @@ dialog.legal{width:min(760px,100% - 32px)}
         <h3>Quick links</h3>
         <ul>
           <li><a href="#services">Services</a></li><li><a href="#calculator">Cost Calculator</a></li><li><a href="#book">Book Drop-Off</a></li>
-          <li><a href="#webdesign">Web Design</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#faq">FAQ</a></li>
+          <li><a href="#webdesign">Web Design</a></li><li><a href="#dropoff">Drop-Off Info</a></li><li><a href="#webbook">Website Enquiry</a></li><li><a href="#faq">FAQ</a></li><li><a href="#review">Leave a Review</a></li>
         </ul>
       </div>
       <div>
@@ -813,7 +852,7 @@ dialog.legal{width:min(760px,100% - 32px)}
 
     <h3>11. Website, cookies and third-party links</h3>
     <p>The Website is a simple, lightweight website. It does not need an account or login. It may use basic technical or essential cookies, or similar technology, to make the site work properly. It stores your light or dark display choice in your browser. If I add analytics or advertising tools in future, I will update this statement.</p>
-    <p>The Website contains links to WhatsApp, Facebook and Instagram, and the booking, enquiry and support ticket forms offer a WhatsApp option. When you use these, your information is handled by those platforms under their own privacy policies, and I am not responsible for their practices.</p>
+    <p>The Website contains links to WhatsApp, Facebook, Instagram and Google (for reviews), and the booking, enquiry and support ticket forms offer a WhatsApp option. When you use these, your information is handled by those platforms under their own privacy policies, and I am not responsible for their practices.</p>
 
     <h3>12. Direct marketing</h3>
     <p>I will only send you marketing messages if you have given me your consent. You may opt out at any time by telling me by WhatsApp, phone or email, and I will stop.</p>
@@ -866,7 +905,7 @@ dialog.legal{width:min(760px,100% - 32px)}
 
     <h3>6. No endorsement or recommendation</h3>
     <p>6.1 Nothing on this Website is a recommendation or endorsement of any manufacturer, brand or product. Any comparison or advice I give about your device is my own independent opinion.</p>
-    <p>6.2 References on this Website to other businesses or platforms, such as WhatsApp, Facebook and Instagram, are provided for your convenience only and do not mean that I am affiliated with them.</p>
+    <p>6.2 References on this Website to other businesses or platforms, such as WhatsApp, Facebook, Instagram and Google, are provided for your convenience only and do not mean that I am affiliated with them.</p>
 
     <h3>7. Questions about this statement</h3>
     <p>If you are a brand owner and believe that something on this Website uses your name or trademark incorrectly, please contact me and I will review it promptly. For any other questions about this statement, please contact me using the details below.</p>
@@ -917,6 +956,7 @@ const CONFIG = {
   facebook: 'https://www.facebook.com/profile.php?id=61596190922549',
   instagram: 'https://www.instagram.com/stefantechtips/',
   email: 'stefantechtips@gmail.com',
+  reviewUrl: 'https://g.page/r/CXJKydAu8lhqEBM/review',
   hoursText: 'Monday to Saturday, 10:00 to 19:00, by appointment only',
   openHour: 10, closeHour: 19,
   days: ['Today / ASAP', 'Tomorrow', 'Later this week', 'Weekend'],
@@ -985,6 +1025,7 @@ $$('[data-tel]').forEach(e => e.href = 'tel:' + CONFIG.phoneTel);
 $$('[data-wa]').forEach(e => e.href = 'https://wa.me/' + CONFIG.whatsapp);
 $$('[data-fb]').forEach(e => e.href = CONFIG.facebook);
 $$('[data-ig]').forEach(e => e.href = CONFIG.instagram);
+$$('[data-review]').forEach(e => e.href = CONFIG.reviewUrl);
 $$('[data-mail]').forEach(e => { e.href = 'mailto:' + CONFIG.email; e.textContent = CONFIG.email; });
 $$('[data-hours]').forEach(e => e.textContent = CONFIG.hoursText);
 $$('[data-web-price]').forEach(e => e.textContent = svc('web').priceText);
