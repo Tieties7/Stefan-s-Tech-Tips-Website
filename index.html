@@ -295,7 +295,8 @@ dialog.legal{width:min(760px,100% - 32px)}
 .review-card p{margin:0}
 .review-card .note{max-width:30ch}
 
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.up{transform:translateY(-24px)}
 .js .rv.in{opacity:1;transform:none}
 
 /* Header collapses earlier so nothing wraps */
@@ -357,7 +358,7 @@ dialog.legal{width:min(760px,100% - 32px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .rv{opacity:1;transform:none}
+  .js .rv,.js .rv.up{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -1325,7 +1326,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); 
 
 const rv = $$('.rv');
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  // Fade in when an element enters the viewport and fade back out when it leaves,
+  // in both scroll directions (exits upward drift up, exits downward drift down).
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      e.target.classList.remove('up');
+    } else {
+      e.target.classList.remove('in');
+      e.target.classList.toggle('up', e.boundingClientRect.top < 0);
+    }
+  }), { threshold: .12, rootMargin: '-6% 0px -6% 0px' });
   rv.forEach(el => io.observe(el));
 } else rv.forEach(el => el.classList.add('in'));
 </script>
